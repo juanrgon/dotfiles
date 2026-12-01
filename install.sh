@@ -265,16 +265,6 @@ main() {
         log "uv installation skipped"
     fi
 
-    ###############
-    # Install pyenv
-    ###############
-    if [ -d $HOME/.pyenv ]; then
-        log "pyenv already installed"
-    else
-        log "Installing pyenv..."
-        curl https://pyenv.run | bash
-    fi
-
     ############################
     # Add git-hooks to this repo
     ############################

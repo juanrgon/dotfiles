@@ -79,15 +79,6 @@ if type --quiet nvim
     alias vim nvim
 end
 
-#############
-# Setup pyenv (lazy-loaded for fast startup)
-#############
-set --export PYENV_ROOT $HOME/.pyenv
-if test -d $PYENV_ROOT
-    # Just add shims to PATH - pyenv will work without full init
-    set --export fish_user_paths $PYENV_ROOT/shims $PYENV_ROOT/bin $fish_user_paths
-end
-
 ############
 # Set GOPATH
 ############

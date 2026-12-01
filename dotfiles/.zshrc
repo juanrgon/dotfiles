@@ -89,6 +89,16 @@ if type -p zoxide >/dev/null; then
     eval "$(zoxide init zsh)"
 fi
 
+##########################
+# uv completions (uv, uvx)
+##########################
+# uv's zsh completions call compdef, so they only load when compinit has run
+# (e.g. from ~/.local.zsh). Without this check, every new shell prints an error.
+if type -p uv >/dev/null && (( $+functions[compdef] )); then
+    eval "$(uv generate-shell-completion zsh)"
+    eval "$(uvx --generate-shell-completion zsh)"
+fi
+
 #############
 # Setup pyenv
 #############

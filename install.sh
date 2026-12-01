@@ -256,6 +256,15 @@ main() {
         log "Node installation skipped"
     fi
 
+    ############
+    # Install uv
+    ############
+    if [[ -z "${SKIP_PACKAGES:-}" ]]; then
+        install_uv
+    else
+        log "uv installation skipped"
+    fi
+
     ###############
     # Install pyenv
     ###############
@@ -665,6 +674,19 @@ function install_node() {
     fi
 
     curl -L https://bit.ly/n-install | bash -s -- -y
+}
+
+# uv manages Python versions, virtualenvs, and Python CLI tools: https://docs.astral.sh/uv/
+function install_uv() {
+    if command -v uv &> /dev/null; then
+        log "uv already installed"
+        return
+    fi
+
+    log "Installing uv..."
+    # The installer puts uv in ~/.local/bin, which the shell configs already add to the PATH.
+    # UV_NO_MODIFY_PATH stops it from editing those configs (the next sync would undo it anyway).
+    curl -LsSf https://astral.sh/uv/install.sh | env UV_NO_MODIFY_PATH=1 sh || log "Warning: Failed to install uv"
 }
 
 function install_openssl() {

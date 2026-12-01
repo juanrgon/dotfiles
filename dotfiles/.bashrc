@@ -70,6 +70,14 @@ if type -p zoxide >/dev/null; then
     eval "$(zoxide init bash)"
 fi
 
+##########################
+# uv completions (uv, uvx)
+##########################
+if type -p uv >/dev/null; then
+    eval "$(uv generate-shell-completion bash)"
+    eval "$(uvx --generate-shell-completion bash)"
+fi
+
 #############
 # Setup pyenv
 #############
